@@ -17,3 +17,9 @@ htmlcov/
 *.swo
 uploads/
 temp/
+# frontend build + dependencies
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+.env.example
