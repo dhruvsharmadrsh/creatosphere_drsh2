@@ -506,7 +506,7 @@ export default function Editor() {
     }
   }
 
-  const handleExport = () => {
+  const handleExport = async ()  => {
     const canvas = fabricCanvasRef.current
     if (!canvas) return
     
@@ -520,7 +520,22 @@ export default function Editor() {
     link.href = dataURL
     link.click()
     
+      if (project) {
+    try {
+      await axios.put(`${API_BASE_URL}/api/projects/${project.id}`, {
+        status: 'completed',
+        canvas_data: canvas.toJSON()
+      })
+      
+      setProject(prev => ({ ...prev, status: 'completed' }))
+      toast.success('Exported successfully and marked as completed!')
+    } catch (err) {
+      console.error('Status update error:', err)
+      toast.success('Exported successfully')
+    }
+  } else {
     toast.success('Exported successfully')
+  }
   }
 
   if (loading) {

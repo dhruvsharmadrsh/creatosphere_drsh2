@@ -6,7 +6,7 @@ import { Toaster } from 'sonner'
 import Landing from './pages/Landing'
 import Upload from './pages/Upload'
 import Editor from './pages/Editor'
-// import Dashboard from './pages/Dashboard'
+import Dashboard from './pages/Dashboard'
 // import Export from './pages/Export'
 
 function App() {
@@ -37,6 +37,7 @@ function App() {
       <div className="min-h-screen bg-background text-foreground">
         <Routes>
           <Route path="/" element={<Landing theme={theme} toggleTheme={toggleTheme} />} />
+          <Route path="/dashboard" element={<Dashboard theme={theme} toggleTheme={toggleTheme} />} />
           <Route path="/upload" element={<Upload />} />
           <Route path="/editor/:projectId?" element={<Editor />} />
           {/* Uncomment as we build each page */}

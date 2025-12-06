@@ -4,7 +4,8 @@ import { motion } from 'framer-motion'
 import { 
   Sparkles, Zap, Target, Shield, Download, TrendingUp,
   CheckCircle2, ArrowRight, Play, Moon, Sun, Menu, X,
-  Upload, Image as ImageIcon, Wand2, FileCheck, Layers
+  Upload, Image as ImageIcon, Wand2, FileCheck, Layers,
+  LayoutDashboard
 } from 'lucide-react'
 
 export default function Landing({ theme, toggleTheme }) {
@@ -113,6 +114,12 @@ export default function Landing({ theme, toggleTheme }) {
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-sm font-medium hover:text-primary transition-colors">Features</a>
               <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How It Works</a>
+              <button 
+                onClick={() => navigate('/dashboard')} 
+                className="text-sm font-medium hover:text-primary transition-colors flex items-center space-x-1"
+              >
+                <span>Dashboard</span>
+              </button>
               <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
             </div>
 
@@ -154,6 +161,13 @@ export default function Landing({ theme, toggleTheme }) {
               <div className="flex flex-col space-y-3">
                 <a href="#features" className="text-sm font-medium hover:text-primary transition-colors">Features</a>
                 <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How It Works</a>
+                <button 
+                  onClick={() => navigate('/dashboard')} 
+                  className="text-sm font-medium hover:text-primary transition-colors flex items-center space-x-2 text-left"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Dashboard</span>
+                </button>
                 <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
                 <button
                   onClick={() => navigate('/upload')}
@@ -388,6 +402,7 @@ export default function Landing({ theme, toggleTheme }) {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="#features" className="hover:text-primary transition-colors">Features</a></li>
                 <li><a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a></li>
+                <li><button onClick={() => navigate('/dashboard')} className="hover:text-primary transition-colors text-left">Dashboard</button></li>
                 <li><a href="#pricing" className="hover:text-primary transition-colors">Pricing</a></li>
               </ul>
             </div>

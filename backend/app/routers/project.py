@@ -13,6 +13,8 @@ PROJECTS = {}
 class Project(BaseModel):
     id: str
     name: str
+    status: str = "draft"  # ⭐ ADD THIS LINE
+    compliance_score: Optional[int] = None  # ⭐ ADD THIS LINE
     canvas_data: Optional[Dict[str, Any]] = None
     created_at: datetime
     updated_at: datetime
@@ -23,6 +25,8 @@ class CreateProjectRequest(BaseModel):
 
 class UpdateProjectRequest(BaseModel):
     name: Optional[str] = None
+    status: Optional[str] = None  # ⭐ ADD THIS LINE
+    compliance_score: Optional[int] = None  # ⭐ ADD THIS LINE
     canvas_data: Optional[Dict[str, Any]] = None
 
 @router.post("")
@@ -30,7 +34,7 @@ async def create_project(request: CreateProjectRequest):
     """Create a new project"""
     try:
         project_id = str(uuid.uuid4())
-        now = datetime.utcnow()
+        now = datetime.now()
         
         project = Project(
             id=project_id,
@@ -79,10 +83,14 @@ async def update_project(project_id: str, request: UpdateProjectRequest):
     
     if request.name:
         project.name = request.name
+    if request.status:  # ⭐ ADD THIS
+        project.status = request.status
+    if request.compliance_score is not None:  # ⭐ ADD THIS
+        project.compliance_score = request.compliance_score
     if request.canvas_data:
         project.canvas_data = request.canvas_data
     
-    project.updated_at = datetime.utcnow()
+    project.updated_at = datetime.now()
     
     return {
         "success": True,
