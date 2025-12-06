@@ -10,7 +10,8 @@ from pathlib import Path
 
 from app.config import settings
 from app.database import engine, Base
-from app.routers import upload, ai, compliance, export_router, project
+# UPDATED: Added ai_generation to the imports
+from app.routers import upload, ai, compliance, export_router, project, ai_generation
 
 # Configure logging
 logging.basicConfig(
@@ -92,6 +93,8 @@ async def root():
 # Include routers
 app.include_router(upload.router, prefix="/api/upload", tags=["Upload"])
 app.include_router(ai.router, prefix="/api/ai", tags=["AI Services"])
+# UPDATED: Register the new AI Generation router
+app.include_router(ai_generation.router, prefix="/api/ai-generation", tags=["AI Generation"])
 app.include_router(compliance.router, prefix="/api/compliance", tags=["Compliance"])
 app.include_router(export_router.router, prefix="/api/export", tags=["Export"])
 app.include_router(project.router, prefix="/api/projects", tags=["Projects"])

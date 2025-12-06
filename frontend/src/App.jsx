@@ -38,7 +38,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing theme={theme} toggleTheme={toggleTheme} />} />
           <Route path="/upload" element={<Upload />} />
-          <Route path="/editor/:projectId?" element={<Editor />} />
+          <Route path="/editor/:projectId" element={<Editor />} />
           {/* Uncomment as we build each page */}
           {/* <Route path="/dashboard" element={<Dashboard />} /> */}
           {/* <Route path="/export/:projectId" element={<Export />} /> */}
